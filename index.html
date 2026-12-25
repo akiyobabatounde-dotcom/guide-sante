@@ -81,6 +81,7 @@ h2{font-size:clamp(26px,3.6vw,38px);color:var(--g);margin-bottom:14px}
 .legal{font-size:14px;color:var(--mut);background:var(--cream);padding:18px 22px;border-radius:12px;margin-top:24px}
 .foot{text-align:center;padding:26px 16px;font-size:14px;color:var(--mut);border-top:1px solid #eee}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid #e6e6e6;padding:10px 14px;display:none;justify-content:center}
+.sticky.hide{display:none!important}
 .sticky .pay{min-height:50px;font-size:16px;width:100%;max-width:520px}
 @media (max-width:820px){.pgrid{grid-template-columns:repeat(2,1fr)}.hero .in,.good .in{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.toc{grid-template-columns:1fr}.sticky{display:flex}body{padding-bottom:72px}.hpot svg{max-width:300px}.heroart{max-width:420px;margin:10px auto 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -295,6 +296,7 @@ fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>setCountry(d.country_c
 sel.addEventListener('change',()=>{ userPicked=true; const v=tel.value.trim(); if(!v||Object.values(CODES).some(c=>v.startsWith(c))) tel.value=CODES[sel.value]+' ' + v.replace(/^\+\d{3}\s?/,''); });
 tel.addEventListener('input',()=>{ const v=tel.value.replace(/\s/g,''); for(const [c,p] of Object.entries(CODES)) if(v.startsWith(p)){ sel.value=c; break; } });
 // --- formulaire et paiement ---
+const stk=document.querySelector('.sticky'); new MutationObserver(()=>{ if(stk) stk.classList.toggle('hide', document.getElementById('buy').classList.contains('on')); }).observe(document.getElementById('buy'),{attributes:true,attributeFilter:['class']});
 const m=document.getElementById('buy'), f=document.getElementById('buyF'), err=document.getElementById('fErr'), b=document.getElementById('fB');
 document.querySelectorAll('[data-pay="5k"]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); m.classList.add('on'); if(!pxOpen){pxOpen=true;pxc('OuvertureFormulaire');} if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} setTimeout(()=>document.getElementById('fN').focus(),50); }));
 // lien direct vers le paiement (…/guide-sante/#payer) : ouvre le formulaire tout de suite
@@ -340,7 +342,7 @@ function mkBtn(primary){ return '<a class="'+(primary?'pay':'linkbtn')+' mkalt" 
 function waHelpBtn(){ return mkBtn(false)+'<a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://wa.me/2290146972565">💬 Besoin d\'aide ? WhatsApp</a>'; }
 function startTimer(pr,ph){
   clearInterval(cdT); const C=2*Math.PI*48, T=60; let left=T;
-  waitMsg('<h4>Vérifie ton opérateur et confirme le paiement</h4><p>Un message de ton opérateur va s\'afficher sur ton téléphone. Valide le paiement de <b>'+pr+'</b> avec ton <b>code secret Mobile Money</b> en moins de 1 minute.</p><div class="ring"><svg width="110" height="110"><circle class="bg" cx="55" cy="55" r="48"/><circle class="fg" id="cdC" cx="55" cy="55" r="48" stroke-dasharray="'+C+'" stroke-dashoffset="0"/></svg><b id="cdN">60</b></div><p class="st" id="wSt">Envoi de la demande au <b>'+ph+'</b>…</p><p class="hint">'+netHelp(curNet())+'</p><p class="hint">Ne ferme pas cette page : la formation part dans ton email dès que c\'est validé.</p>'+waHelpBtn());
+  waitMsg('<h4>Vérifie ton opérateur et confirme le paiement</h4><p>Un message de ton opérateur va s\'afficher sur ton téléphone. Valide le paiement de <b>'+pr+'</b> avec ton <b>code secret Mobile Money</b> en moins de 1 minute.</p><div class="ring"><svg width="110" height="110"><circle class="bg" cx="55" cy="55" r="48"/><circle class="fg" id="cdC" cx="55" cy="55" r="48" stroke-dasharray="'+C+'" stroke-dashoffset="0"/></svg><b id="cdN">60</b></div><p class="st" id="wSt">Envoi de la demande au <b>'+ph+'</b>…</p><p class="hint">'+netHelp(curNet())+'</p><p class="hint">Ne ferme pas cette page : le guide part dans ton e-mail dès que c\'est validé.</p>'+waHelpBtn());
   cdT=setInterval(()=>{ left--; const n=document.getElementById('cdN'), c=document.getElementById('cdC'); if(!n){ clearInterval(cdT); return; }
     n.textContent=Math.max(left,0); c.style.strokeDashoffset=C*(1-Math.max(left,0)/T);
     if(left<=0){ clearInterval(cdT); const st=document.getElementById('wSt'); if(st) st.outerHTML='<p class="st late">Le temps est écoulé. Si tu as déjà validé, patiente : on vérifie ton paiement. Sinon, <b>le paiement n\'est pas passé ? Écris-nous sur WhatsApp</b> 👇</p>'+mkBtn(true)+'<button type="button" class="linkbtn" id="rtry2">Réessayer avec Mobile Money</button><a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://wa.me/2290146972565">💬 Besoin d\'aide ? WhatsApp</a>'; const r=document.getElementById('rtry2'); if(r) r.onclick=()=>{ clearInterval(poll); poll=null; showForm(true); }; }
@@ -350,7 +352,7 @@ let poll=null;
 async function checkStatus(id,t0){
   try{
     const r=await fetch(SCRIPT_URL+'?action=status&id='+encodeURIComponent(id)); const d=await r.json();
-    if(d.status==='SUCCESS'){ clearInterval(poll); clearInterval(cdT); if(!pxDone){pxDone=true;px('Purchase');} waitMsg('<div class="ok">✅</div><h4>Paiement reçu, merci !</h4><p>Ton guide vient d\'être envoyée à <b>'+f.email.value.replace(/</g,'')+'</b>.<br>Regarde aussi dans tes spams ou l\'onglet Promotions.</p>'); return; }
+    if(d.status==='SUCCESS'){ clearInterval(poll); clearInterval(cdT); if(!pxDone){pxDone=true;px('Purchase');} waitMsg('<div class="ok">✅</div><h4>Paiement reçu, merci !</h4><p>Ton guide vient d\'être envoyé à <b>'+f.email.value.replace(/</g,'')+'</b>.<br>Regarde aussi dans tes spams ou l\'onglet Promotions.</p>'); return; }
     if(d.status==='FAILED'||d.status==='CANCELLED'){ clearInterval(poll); fail('Le paiement n\'a pas été validé (annulé, solde insuffisant ou code incorrect).'); return; }
   }catch(x){}
   if(Date.now()-t0>4*60*1000){ clearInterval(poll); fail('Nous n\'avons pas encore reçu la confirmation. Si tu as bien validé, le guide arrivera par email dans quelques minutes. Sinon, réessaie.'); }
