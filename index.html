@@ -318,7 +318,7 @@ async function checkStatus(id,t0){
   }catch(x){}
   if(Date.now()-t0>4*60*1000){ clearInterval(poll); fail('Nous n\'avons pas encore reçu la confirmation. Si tu as bien validé, le guide arrivera par email dans quelques minutes. Sinon, réessaie.'); }
 }
-function fail(msg){ clearInterval(cdT); pxc('EchecSasPay'); waitMsg('<h4>Le paiement n\'est pas passé ?</h4><p>'+msg+'</p><p><b>Réessaie</b>, ou écris-nous sur WhatsApp : on t'aide à payer et tu reçois le guide juste après.</p>'+mkBtn(true)+'<br><button type="button" class="linkbtn" id="rtry">Réessayer avec Mobile Money</button><a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://wa.me/2290146972565">💬 Besoin d\'aide ? WhatsApp</a>'); document.getElementById('rtry').onclick=()=>{showForm(true);}; }
+function fail(msg){ clearInterval(cdT); pxc('EchecSasPay'); waitMsg('<h4>Le paiement n\'est pas passé ?</h4><p>'+msg+'</p><p><b>Réessaie</b>, ou écris-nous sur WhatsApp : on t\'aide à payer et tu reçois le guide juste après.</p>'+mkBtn(true)+'<br><button type="button" class="linkbtn" id="rtry">Réessayer avec Mobile Money</button><a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://wa.me/2290146972565">💬 Besoin d\'aide ? WhatsApp</a>'); document.getElementById('rtry').onclick=()=>{showForm(true);}; }
 async function startCheckout(){
   const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:PRODUCT,name:f.name.value,email:f.email.value,phone:f.phone.value,country:sel.value})});
   const d=await r.json(); if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return true; } throw new Error(d.error||'Erreur, réessaie.');
