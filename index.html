@@ -30,6 +30,11 @@ h2{font-size:clamp(26px,3.6vw,38px);color:var(--g);margin-bottom:14px}
 .stat{display:inline-block;background:rgba(255,255,255,.12);border-left:4px solid var(--s);padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:22px;font-size:16px}
 .price-line{margin-top:14px;font-size:15px;opacity:.9}
 .price-line s{opacity:.7}
+.heroart{position:relative;padding-bottom:20px}
+.hpot svg{width:78%;display:block}
+.hphoto{position:absolute;right:0;bottom:0;width:58%;margin:0;background:#fff;border-radius:16px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);transform:rotate(3deg)}
+.hphoto img{border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.hphoto figcaption{color:var(--ink);font:700 13px Inter,Arial,sans-serif;padding:7px 6px 3px;text-align:center}
 .problem{background:var(--cream)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
 .pcard{background:#fff;border-radius:16px;padding:20px;border:1px solid var(--line)}
@@ -77,7 +82,7 @@ h2{font-size:clamp(26px,3.6vw,38px);color:var(--g);margin-bottom:14px}
 .foot{text-align:center;padding:26px 16px;font-size:14px;color:var(--mut);border-top:1px solid #eee}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);border-top:1px solid #e6e6e6;padding:10px 14px;display:none;justify-content:center}
 .sticky .pay{min-height:50px;font-size:16px;width:100%;max-width:520px}
-@media (max-width:820px){.pgrid{grid-template-columns:repeat(2,1fr)}.hero .in,.good .in{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.toc{grid-template-columns:1fr}.sticky{display:flex}body{padding-bottom:72px}.hero svg{max-width:340px;margin:auto}}
+@media (max-width:820px){.pgrid{grid-template-columns:repeat(2,1fr)}.hero .in,.good .in{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}.toc{grid-template-columns:1fr}.sticky{display:flex}body{padding-bottom:72px}.hpot svg{max-width:300px}.heroart{max-width:420px;margin:10px auto 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- Meta Pixel (Pixel Blessmax Digital) -->
@@ -101,7 +106,7 @@ fbq('track','ViewContent',{content_name:'Guide Hypertension Diabete',content_ids
   <a class="pay" data-pay="5k" href="#payer">Je veux le guide · 2 500 F</a>
   <div class="price-line">Prix des fêtes jusqu'au 5 janvier · <s>5 000 F</s> · PDF de 27 pages reçu tout de suite</div>
  </div>
- <div><svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Une marmite sur le feu avec des cubes qui tombent dedans">
+ <div class="heroart"><div class="hpot"><svg viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Une marmite sur le feu avec des cubes qui tombent dedans">
 <ellipse cx="260" cy="400" rx="190" ry="22" fill="#000" opacity=".18"/>
 <g fill="#f2b134"><path d="M180 395 Q200 340 230 360 Q240 320 262 350 Q285 315 295 362 Q325 338 340 395 Z" opacity=".95"/></g>
 <g fill="#c8553d"><path d="M200 395 Q215 362 238 375 Q250 350 262 372 Q280 350 290 378 Q312 365 322 395 Z"/></g>
@@ -115,7 +120,7 @@ fbq('track','ViewContent',{content_name:'Guide Hypertension Diabete',content_ids
 <g transform="translate(236,6) rotate(8)"><rect width="56" height="56" rx="8" fill="#e8b23a"/><rect x="6" y="6" width="44" height="44" rx="6" fill="#c0392b"/><text x="28" y="35" font-family="Arial" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">CUBE</text></g>
 <g transform="translate(320,52) rotate(22)"><rect width="56" height="56" rx="8" fill="#e8b23a"/><rect x="6" y="6" width="44" height="44" rx="6" fill="#c0392b"/><text x="28" y="35" font-family="Arial" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">CUBE</text></g>
 <g transform="translate(402,120)"><circle r="44" fill="#fff"/><text y="-6" font-family="Arial" font-weight="800" font-size="26" fill="#c8553d" text-anchor="middle">×3</text><text y="18" font-family="Arial" font-size="13" fill="#333" text-anchor="middle">par sauce</text></g>
-</svg></div>
+</svg></div><figure class="hphoto"><img src="plats/sauce-gombo.jpg" alt="Sauce gombo légère au poisson et pâte de maïs"><figcaption>La même sauce gombo, en version légère</figcaption></figure></div>
 </div></header>
 
 <section class="band problem"><div class="in">
